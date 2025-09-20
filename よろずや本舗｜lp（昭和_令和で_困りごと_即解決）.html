@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>よろずや本舗｜てやんでい！昭和×令和の便利屋があなたの困りごと即解決</title>
+  <meta name="description" content="昭和のよろず屋スピリットで、令和の悩みを最新グッズでサクッと解決。モバイル・キッチン・美容・サブスクまで毎日役立つおすすめを厳選紹介。決め台詞は『てやんでい！』" />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --ink: #eef2ff;
+      --muted: #a7b0c4;
+      --accent: #6ee7ff; /* シアン */
+      --accent2: #8b5cf6; /* 紫 */
+      --brand: #ef4444; /* 和の紅 */
+      --card: #121722;
+      --stroke: #1e2533;
+      --gold: #f5d37e;
+    }
+    * { box-sizing: border-box; }
+    html,body { margin:0; padding:0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 92vw); margin: 0 auto; }
+    .btn { display:inline-flex; gap:.6rem; align-items:center; padding:.9rem 1.2rem; border-radius:12px; border:1px solid var(--stroke); background: linear-gradient(135deg, var(--accent), var(--accent2)); color:#001018; font-weight:700; box-shadow: 0 10px 30px rgba(109, 221, 255, .22); transition: transform .15s ease, filter .15s ease; }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn.outline { background: transparent; color: var(--ink); border:1px solid var(--accent); box-shadow:none; }
+    header.hero { position:relative; overflow:hidden; }
+    .glow { position:absolute; inset:-30% -10% auto auto; width:70vmax; height:70vmax; background: radial-gradient(closest-side, rgba(110,231,255,.28), transparent 60%), radial-gradient(closest-side, rgba(139,92,246,.22), transparent 60%); filter: blur(40px); pointer-events:none; }
+    .hero-inner { padding: 72px 0 40px; display:grid; grid-template-columns: 1.1fr .9fr; gap:24px; align-items:center; }
+    .badge { display:inline-flex; align-items:center; gap:.5rem; padding:.35rem .7rem; border:1px solid var(--stroke); border-radius:999px; color:var(--muted); background:#0f131c; font-size:.86rem; }
+    h1 { font-size: clamp(28px, 4.3vw, 54px); line-height: 1.08; margin:.6rem 0 1rem; letter-spacing:.02em; }
+    .lead { color: var(--muted); font-size: clamp(15px, 1.6vw, 18px); }
+    .cta { display:flex; gap:.9rem; flex-wrap:wrap; margin-top:1.2rem; }
+    .chip { display:inline-flex; align-items:center; gap:.5rem; padding:.4rem .7rem; border:1px dashed var(--stroke); color: var(--muted); border-radius:999px; font-size:.82rem; }
+    .hero-card { background: linear-gradient(180deg, #121825, #0e1420); border:1px solid var(--stroke); padding:18px; border-radius:16px; }
+    .hero-card h3 { margin:0 0 .4rem; font-size:1rem; color:#c7d2fe; }
+    .bubble { position:relative; background:#101623; border:1px solid var(--stroke); padding:16px 18px; border-radius:14px; }
+    .bubble::after { content:""; position:absolute; left:-8px; top:18px; width:0; height:0; border-top:8px solid transparent; border-bottom:8px solid transparent; border-right:8px solid #101623; filter: drop-shadow(-1px 0 0 var(--stroke)); }
+    .catch { font-weight:900; color: var(--gold); letter-spacing:.08em; }
+
+    section { padding: 64px 0; }
+    .section-title { font-size: clamp(20px, 2.8vw, 32px); margin: 0 0 12px; }
+    .section-lead { color: var(--muted); margin: 0 0 28px; }
+
+    .grid { display:grid; gap:18px; }
+    .grid.cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .grid.cols-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    @media (max-width: 960px){ .hero-inner{grid-template-columns:1fr;} .grid.cols-3, .grid.cols-4 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 600px){ .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; } }
+
+    .card { background: var(--card); border:1px solid var(--stroke); border-radius:18px; padding:18px; display:flex; flex-direction:column; gap:10px; transition: transform .15s ease, box-shadow .15s ease; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+    .tag { display:inline-flex; align-items:center; gap:.45rem; font-size:.78rem; color:#9fb0d1; padding:.3rem .6rem; border:1px solid var(--stroke); border-radius:999px; }
+    .price { color:#c7f9ff; font-weight:800; font-size:1rem; }
+
+    .divider { height:1px; background: linear-gradient(90deg, transparent, var(--stroke), transparent); margin: 8px 0; }
+
+    .steps { counter-reset: step; display:grid; gap:14px; }
+    .steps li { list-style:none; display:flex; gap:12px; align-items:flex-start; }
+    .steps li::before { counter-increment: step; content: counter(step); width:32px; height:32px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; background: linear-gradient(135deg, var(--accent), var(--accent2)); color:#001018; font-weight:900; }
+
+    .faq details { background:#0f1522; border:1px solid var(--stroke); border-radius:14px; padding:14px 16px; }
+    .faq summary { cursor:pointer; font-weight:700; }
+
+    footer { padding: 40px 0 60px; color: var(--muted); border-top: 1px solid var(--stroke); background: #0a0e16; }
+    .logo { font-weight:900; letter-spacing:.06em; }
+    .logo .eight { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip:text; background-clip:text; color: transparent; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div>
+        <span class="badge">昭和×令和の便利屋 <span class="catch">『てやんでい！』</span></span>
+        <h1>困りごと、<span class="logo">よろずや本舗<sup>™</sup></span>が <br/>最新グッズで秒で解決。</h1>
+        <p class="lead">スマホの充電切れ、キッチンのプチストレス、美容のちょい悩み——<br/>昭和の情緒と令和テックの融合で、今日から“ラク”をアップデート。</p>
+        <div class="cta">
+          <a class="btn" href="#items">おすすめ商品を見る</a>
+          <a class="btn outline" href="#videos">最新動画をチェック</a>
+          <span class="chip">安心のアフィリエイトリンク｜広告含む</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>店先の会話</h3>
+        <div class="bubble">
+          <strong>店主：</strong> 「おやおや、スマホの充電がピンチとな？そんな時は——<em>てやんでい！</em>」<br/>
+          <strong>客：</strong> 「ふろしきから、モバイルバッテリー!?」<br/>
+          <strong>店主：</strong> 「令和は道具も粋なんだ。使い方は簡単、差すだけよ。」
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="promise">
+    <div class="container">
+      <h2 class="section-title">よろずや本舗の約束</h2>
+      <p class="section-lead">“困りごと”を、<strong>共感 → 超カンタン → 具体解決</strong> の流れで。動画でも記事でも、すぐ役立つ情報だけを厳選してお届けします。</p>
+      <ul class="steps">
+        <li><div>
+          <h4>その1：共感の「あるある」</h4>
+          <p class="section-lead">「あるよね、それ！」と思えるストレスから始めます。</p>
+        </div></li>
+        <li><div>
+          <h4>その2：手間ゼロの解決</h4>
+          <p class="section-lead">「袋に入れるだけ」「挿すだけ」など、<em>やってみよう</em>と思える簡易性。</p>
+        </div></li>
+        <li><div>
+          <h4>その3：実物リンク</h4>
+          <p class="section-lead">Amazon・楽天等の公式アフィリエイトリンクで、すぐ買える安心導線。</p>
+        </div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="items">
+    <div class="container">
+      <h2 class="section-title">おすすめアイテム（カテゴリ別）</h2>
+      <p class="section-lead">※リンクはダミーです。実運用時にアフィリエイトURLへ差し替えてください。</p>
+      <div class="grid cols-4">
+        <!-- モバイル -->
+        <article class="card">
+          <span class="tag">モバイル</span>
+          <h3>大容量モバイルバッテリー</h3>
+          <p class="lead">薄型・2台同時・急速充電。<br/>「外で電池ゼロ」から、<em>てやんでい！</em>で救出。</p>
+          <div class="divider"></div>
+          <div class="price">参考：3,000〜6,000円</div>
+          <a class="btn" href="#">購入リンク（Amazon/Rakuten）</a>
+        </article>
+        <article class="card">
+          <span class="tag">モバイル</span>
+          <h3>超タフ充電ケーブル</h3>
+          <p class="lead">断線ストレスとオサラバ。<br/>寝落ちしても大丈夫。</p>
+          <div class="divider"></div>
+          <div class="price">参考：1,000〜2,000円</div>
+          <a class="btn" href="#">購入リンク</a>
+        </article>
+        <!-- キッチン -->
+        <article class="card">
+          <span class="tag">キッチン</span>
+          <h3>繰り返しOK保存袋</h3>
+          <p class="lead">鮮度キープで食品ロス激減。<br/>入れるだけの“神ルーティン”。</p>
+          <div class="divider"></div>
+          <div class="price">参考：400〜1,200円</div>
+          <a class="btn" href="#">購入リンク</a>
+        </article>
+        <article class="card">
+          <span class="tag">キッチン</span>
+          <h3>電気ケトル（沸騰→自動OFF）</h3>
+          <p class="lead">吹きこぼれゼロ。<br/>コーヒーもカップ麺も即。</p>
+          <div class="divider"></div>
+          <div class="price">参考：3,000〜7,000円</div>
+          <a class="btn" href="#">購入リンク</a>
+        </article>
+        <!-- 美容 -->
+        <article class="card">
+          <span class="tag">美容</span>
+          <h3>ハンディ温熱マッサージャー</h3>
+          <p class="lead">肩首ケアで作業効率UP。<br/>作務衣にも似合う未来道具。</p>
+          <div class="divider"></div>
+          <div class="price">参考：4,000〜8,000円</div>
+          <a class="btn" href="#">購入リンク</a>
+        </article>
+        <article class="card">
+          <span class="tag">美容</span>
+          <h3>オールインワンジェル</h3>
+          <p class="lead">時短ケアで身だしなみ完了。<br/>動画撮影前の相棒。</p>
+          <div class="divider"></div>
+          <div class="price">参考：1,000〜3,000円</div>
+          <a class="btn" href="#">購入リンク</a>
+        </article>
+        <!-- サブスク -->
+        <article class="card">
+          <span class="tag">サブスク</span>
+          <h3>動画配信サービス</h3>
+          <p class="lead">オフは研究タイム。<br/>編集の参考にも◎</p>
+          <div class="divider"></div>
+          <div class="price">参考：月500〜2,000円</div>
+          <a class="btn" href="#">登録リンク</a>
+        </article>
+        <article class="card">
+          <span class="tag">サブスク</span>
+          <h3>音楽配信サービス</h3>
+          <p class="lead">BGM探しが捗る。<br/>作業もはかどる。</p>
+          <div class="divider"></div>
+          <div class="price">参考：月500〜1,500円</div>
+          <a class="btn" href="#">登録リンク</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="container">
+      <h2 class="section-title">てやんでい！最新動画</h2>
+      <p class="section-lead">SNSで公開中のショート動画。街で見かけた“困りごと”を、ふろしき一つで即解決。</p>
+      <div class="grid cols-3">
+        <article class="card">
+          <span class="tag">街ネタ</span>
+          <h3>充電ピンチを救え</h3>
+          <div class="divider"></div>
+          <p class="lead">モバイルバッテリーで「地図見れない」を秒解決。<br/><em>（動画埋め込み枠）</em></p>
+        </article>
+        <article class="card">
+          <span class="tag">家ネタ</span>
+          <h3>開けたお菓子がカピる件</h3>
+          <div class="divider"></div>
+          <p class="lead">保存袋に入れるだけ。冷蔵庫の革命。<br/><em>（動画埋め込み枠）</em></p>
+        </article>
+        <article class="card">
+          <span class="tag">美容ネタ</span>
+          <h3>オンライン会議の前に</h3>
+          <div class="divider"></div>
+          <p class="lead">光るスキンケア×リングライト。<br/><em>（動画埋め込み枠）</em></p>
+        </article>
+      </div>
+      <div style="margin-top:18px" class="cta">
+        <a class="btn" href="#contact">案件・コラボのお問い合わせ</a>
+        <a class="btn outline" href="#">Instagram / TikTok を見る</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="crew">
+    <div class="container">
+      <h2 class="section-title">よろずやの仲間たち</h2>
+      <p class="section-lead">動画撮影・編集・営業・企画・出演・小道具…チームで“物語”を届けます。</p>
+      <div class="grid cols-3">
+        <article class="card"><h3>店主：しょうご</h3><p class="lead">統括／撮影・編集／WEB・デザイン。看板の声「てやんでい！」</p></article>
+        <article class="card"><h3>ともくん</h3><p class="lead">サブリーダー。小道具＆空間演出の職人。</p></article>
+        <article class="card"><h3>さつき</h3><p class="lead">営業担当。お花×営業で心をつかむ。</p></article>
+        <article class="card"><h3>おかまゆ</h3><p class="lead">企画・司会・メンタリング。ヒアリングと進行の達人。</p></article>
+        <article class="card"><h3>まこ</h3><p class="lead">営業＆撮影補助。美容文脈に強い。</p></article>
+        <article class="card"><h3>小西</h3><p class="lead">出演（役者）＆ビジネス監修。リアリティの核。</p></article>
+        <article class="card"><h3>りんこ</h3><p class="lead">書記・客観フィードバック。会議ログで透明性確保。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="container">
+      <h2 class="section-title">FAQ</h2>
+      <div class="grid cols-2">
+        <details class="card" open>
+          <summary>商品リンクは安全ですか？</summary>
+          <p class="lead">Amazonや楽天などの公式アフィリエイトを使用予定です。価格・在庫は各販売サイトをご確認ください。</p>
+        </details>
+        <details class="card">
+          <summary>企業コラボや案件の相談はできますか？</summary>
+          <p class="lead">はい、歓迎です。下部のお問い合わせフォームからお気軽にどうぞ。</p>
+        </details>
+        <details class="card">
+          <summary>動画の出演や撮影依頼も可能ですか？</summary>
+          <p class="lead">可能です。出演者・小道具・司会進行まで一気通貫で対応します。</p>
+        </details>
+        <details class="card">
+          <summary>“てやんでい！”って何？</summary>
+          <p class="lead">よろずや本舗の決め台詞。困りごとを粋に解決する合図です。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">お問い合わせ</h2>
+      <p class="section-lead">案件・コラボ・取材などのご相談は、以下よりご連絡ください。</p>
+      <div class="card">
+        <p class="lead">【フォーム埋め込み想定】GoogleフォームやTypeformの埋め込みを想定しています。<br/>→ 一旦は <a href="#">こちらのリンク</a> に遷移させてもOK。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
+      <div class="logo">よろずや本舗 <span class="eight">∞</span></div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a class="chip" href="#">Instagram</a>
+        <a class="chip" href="#">TikTok</a>
+        <a class="chip" href="#">YouTube</a>
+      </div>
+      <small>© <span id="y"></span> YOROZUYA HONPO. すべての権利を保有します。</small>
+    </div>
+    <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+  </footer>
+</body>
+</html>
